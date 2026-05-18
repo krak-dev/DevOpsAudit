@@ -1,0 +1,4 @@
+[project]
+name = "DevOpsAudit_Prototype"
+version = "0.1.0"
+language = "jac"

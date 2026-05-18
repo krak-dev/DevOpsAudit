@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOpsAudit — Autonomous Infrastructure Guardrail System</title>
+  <meta name="description" content="5-agent AI infrastructure guardrail system using Jac Object-Spatial Programming. Real-time topology, drift detection, blast radius evaluation, and chaos testing."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=2"/>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="url(#g1)" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4" fill="url(#g1)"/>
+            <line x1="16" y1="6" x2="16" y2="12" stroke="url(#g1)" stroke-width="1.5"/>
+            <line x1="16" y1="20" x2="16" y2="26" stroke="url(#g1)" stroke-width="1.5"/>
+            <line x1="6" y1="11" x2="12" y2="14" stroke="url(#g1)" stroke-width="1.5"/>
+            <line x1="20" y1="18" x2="26" y2="21" stroke="url(#g1)" stroke-width="1.5"/>
+            <line x1="26" y1="11" x2="20" y2="14" stroke="url(#g1)" stroke-width="1.5"/>
+            <line x1="12" y1="18" x2="6" y2="21" stroke="url(#g1)" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6ee7f7"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-name">DevOpsAudit</span>
+        <span class="logo-badge">PROTOTYPE v0.1</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">IDLE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="main-layout">
+
+    <!-- LEFT: Topology Graph Panel -->
+    <section class="panel topology-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg class="panel-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#6ee7f7" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#6ee7f7"/></svg>
+          Live Graph Topology
+        </h2>
+        <span class="panel-tag">Object-Spatial Graph</span>
+      </div>
+      <div class="topology-canvas-wrap">
+        <canvas id="topologyCanvas"></canvas>
+      </div>
+      <div class="topology-legend">
+        <div class="legend-item"><span class="legend-dot compute"></span>ComputeNode</div>
+        <div class="legend-item"><span class="legend-dot database"></span>DatabaseNode</div>
+        <div class="legend-item"><span class="legend-dot security"></span>SecurityGroupNode</div>
+        <div class="legend-item"><span class="legend-dot sandbox"></span>SandboxRoot</div>
+      </div>
+    </section>
+
+    <!-- CENTER: Agent Pipeline -->
+    <section class="panel pipeline-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg class="panel-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="8" rx="2" stroke="#a78bfa" stroke-width="1.5"/><path d="M6 10h8" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          5-Agent Walker Pipeline
+        </h2>
+        <button class="run-btn" id="runBtn" onclick="runAudit()">
+          <svg viewBox="0 0 16 16" fill="none"><polygon points="4,2 14,8 4,14" fill="currentColor"/></svg>
+          Run Audit
+        </button>
+      </div>
+
+      <div class="agents-list" id="agentsList">
+        <!-- Agent cards injected by JS -->
+      </div>
+
+      <div class="mock-state-panel">
+        <div class="mock-header">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5V11L8 14L2 11V5L8 2Z" stroke="#6ee7f7" stroke-width="1.2"/></svg>
+          mock_cloud_state.json
+        </div>
+        <pre class="mock-json" id="mockJson"></pre>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live Terminal Log -->
+    <section class="panel terminal-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg class="panel-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#34d399" stroke-width="1.5"/><path d="M6 8l3 3-3 3" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/><path d="M12 14h2" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Terminal Output
+        </h2>
+        <button class="clear-btn" onclick="clearLogs()">Clear</button>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-line welcome">
+          <span class="t-prompt">$</span>
+          <span class="t-cmd">jac run main.jac</span>
+        </div>
+        <div class="terminal-line info">
+          <span class="t-time">00:00:00</span>
+          <span class="t-tag tag-system">[SYSTEM]</span>
+          <span>Awaiting audit trigger. Press <strong>Run Audit</strong> to begin.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Stats Bar -->
+  <footer class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-label">NODES</span>
+      <span class="stat-value" id="statNodes">3</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">EDGES</span>
+      <span class="stat-value" id="statEdges">2</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">DRIFTS DETECTED</span>
+      <span class="stat-value" id="statDrifts">0</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">FINANCIAL EXPOSURE</span>
+      <span class="stat-value" id="statRisk">$0</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">COMPLIANCE</span>
+      <span class="stat-value" id="statCompliance">—</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-label">SANDBOX STATUS</span>
+      <span class="stat-value" id="statSandbox">—</span>
+    </div>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+[
+  {"type": "ComputeNode", "name": "PaymentGateway"},
+  {"type": "DatabaseNode", "name": "LedgerDB"},
+  {"type": "SecurityGroupNode", "name": "PublicFacingGroup", "open_ports": [22, 443]}
+]

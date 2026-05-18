@@ -1,0 +1,5 @@
+# Force GitHub to recognize Jac as the primary language
+*.jac linguist-language=Jac
+
+# Ignore frontend files in repo language statistics so Jac remains 100%
+web/* linguist-vendored
